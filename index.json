@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "entries": [
+    {
+      "id": "rolling-vwap",
+      "kind": "plugin",
+      "title": "Rolling VWAP",
+      "author": "Henry-lge",
+      "about": {
+        "de": "Durchschnittspreis der letzten Kerzen, gewichtet nach ihrem Volumen. Eine Näherung, weil CFD-Broker nur Kursänderungen zählen.",
+        "en": "Average price of the last candles, weighted by their volume. An approximation, because brokers for CFDs only count price changes."
+      },
+      "license": "MIT",
+      "version": "1.0",
+      "date": "2026-12-29",
+      "file": "plugins/rolling-vwap/1.0.py",
+      "sha256": "ed58a46aa500dedfad462445470331464e01d171da6f45ebd741999a2a9e80e8",
+      "rights": [
+        "candles"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 check.py
+      - if: github.event_name == 'pull_request'
+        run: python3 check.py --base "origin/$BASE"
+        env:
+          BASE: ${{ github.base_ref }}
