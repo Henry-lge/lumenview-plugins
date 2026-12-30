@@ -12,9 +12,9 @@ accept that people know different things and speak different languages.
 - publishing private information of others, account data and trading results included
 - advertising, signals for sale, promises of profit, or pressing others to trade
 
-**Reporting:**
+**Reporting:** open the "Security" tab of this repository, choose "Report a vulnerability" and begin the title with
+"Conduct". Only the maintainer sees it. You can also
 [report the content to GitHub](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam).
-If it can be said in public, open an issue.
 
 **What follows:** the maintainer can edit or remove contributions, warn, and exclude people for a time or for good,
 depending on how serious it is and whether it happens again.

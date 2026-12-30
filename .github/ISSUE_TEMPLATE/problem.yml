@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         This is public: **no passwords, account numbers or access keys**, also not in pictures.
-        A way around the sandbox or the checks belongs here without details, see SECURITY.md.
+        A way around the sandbox or the checks belongs in a private report, see SECURITY.md.
   - type: input
     id: entry
     attributes:
