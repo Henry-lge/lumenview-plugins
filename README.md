@@ -18,13 +18,19 @@ Lizenz und was sie lesen möchte. LumenView nimmt nur eine Datei an, die zur Pr�
 | `indicator` | Pine-Indikator, `.pine` |
 | `strategy` | Pine-Strategie, `.pine` |
 | `plugin` | Python-Plugin, `.py` |
+| `view` | Ansicht der Analyse: welche Karten in welcher Reihenfolge, `.json` |
+| `template` | Vorlage: Indikatoren für einen Chart, `.json` |
+
+Ansichten und Vorlagen sind nur Daten. Sie nennen Karten und Indikatoren, die LumenView schon hat, und Werte dafür. `count` im
+Eintrag sagt, wie viele es sind. LumenView lehnt die ganze Datei ab, wenn etwas darin unbekannt ist. Beispiele:
+[Scalping](plugins/scalping-view/1.0.json) und [Intraday](plugins/intraday-template/1.0.json).
 
 Ein Python-Plugin kann um zwei Dinge bitten: `candles` (die Kerzen des Charts) und `trades` (deine abgeschlossenen Trades des
 Symbols). Du entscheidest beim Installieren. Orders, Zugangsdaten, andere Dateien und das Internet gibt es für Plugins nicht.
 
 ## Etwas einreichen
 
-1. Datei anlegen: `plugins/<id>/<version>.py` oder `.pine`. Ein Beispiel ist [Rolling VWAP](plugins/rolling-vwap/1.0.py).
+1. Datei anlegen: `plugins/<id>/<version>.py`, `.pine` oder `.json`. Ein Beispiel ist [Rolling VWAP](plugins/rolling-vwap/1.0.py).
 2. Eintrag in `index.json` ergänzen, nach `id` sortiert.
 3. `python3 check.py --write` trägt die Prüfsumme ein und sagt, was noch fehlt.
 4. Pull Request öffnen.
@@ -52,7 +58,10 @@ to read. LumenView only takes a file that fits the checksum. The kinds are `indi
 (Python, `.py`). A Python plugin can ask for `candles` (those of the chart) and `trades` (your closed trades of the symbol). You
 decide when you install it. There are no orders, no credentials, no other files and no network for plugins.
 
-To submit something: add `plugins/<id>/<version>.py` or `.pine`, add its entry to `index.json` sorted by `id`, run
+A `view` (cards of the analysis) and a `template` (indicators for a chart) are only data, `.json`. They name what LumenView has
+already, and values for it. `count` in the entry tells how many. LumenView refuses the whole file if anything in it is unknown.
+
+To submit something: add `plugins/<id>/<version>.py`, `.pine` or `.json`, add its entry to `index.json` sorted by `id`, run
 `python3 check.py --write` and open a pull request.
 
 - You wrote the code, or may pass it on under the license you name.

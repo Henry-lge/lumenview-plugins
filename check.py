@@ -12,7 +12,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 INDEX = ROOT / "index.json"
 # What the app can add, and how such a file ends.
-KINDS = {"plugin": ".py", "indicator": ".pine", "strategy": ".pine"}
+KINDS = {"plugin": ".py", "indicator": ".pine", "strategy": ".pine", "view": ".json", "template": ".json"}
+# What a view or a template lists, and how long its list may be.
+LISTS = {"view": ("cards", 27), "template": ("indicators", 30)}
 RIGHTS = {"candles", "trades"}
 LICENSES = {"0BSD", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "CC0-1.0", "GPL-3.0-only", "GPL-3.0-or-later", "ISC", "MIT", "MPL-2.0", "Unlicense"}
 FIELDS = {"id", "kind", "title", "author", "about", "license", "version", "date", "file", "sha256", "rights"}
@@ -25,9 +27,26 @@ def manifest(text):
     return json.loads("".join(line[1:] for line in found[1].splitlines())) if found else None
 
 
+def shared(kind, text):
+    """How long the list of a view or a template is. Whether its names exist only the app knows."""
+    name, most = LISTS[kind]
+    x = json.loads(text)
+    if set(x) != {"format", "kind", name} or x["format"] != 1 or x["kind"] != kind:
+        raise ValueError
+    items = x[name]
+    if kind == "view":
+        fine = all(isinstance(i, str) for i in items) and len(set(items)) == len(items)
+    else:
+        fine = all(isinstance(i, dict) and "id" in i and set(i) <= {"id", "inputs"} for i in items)
+    if not isinstance(items, list) or not fine or not 0 < len(items) <= most:
+        raise ValueError
+    return len(items)
+
+
 def flaws(entry, write):
-    if not isinstance(entry, dict) or set(entry) != FIELDS:
-        return [f"needs exactly these fields: {', '.join(sorted(FIELDS))}"]
+    fields = FIELDS | ({"count"} if isinstance(entry, dict) and entry.get("kind") in LISTS else set())
+    if not isinstance(entry, dict) or set(entry) != fields:
+        return [f"needs exactly these fields: {', '.join(sorted(fields))}"]
     out = []
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", entry["id"]) or len(entry["id"]) > 40:
         out.append("id: small letters, digits and single hyphens, at most 40")
@@ -48,7 +67,7 @@ def flaws(entry, write):
     except (TypeError, ValueError):
         out.append("date: like 2026-12-29")
     if not isinstance(entry["rights"], list) or not set(entry["rights"]) <= RIGHTS or (entry["kind"] != "plugin" and entry["rights"]):
-        out.append(f"rights: a list of {', '.join(sorted(RIGHTS))}, empty for scripts")
+        out.append(f"rights: a list of {', '.join(sorted(RIGHTS))}, empty for all but plugins")
     wanted = f"plugins/{entry['id']}/{entry['version']}{KINDS[entry['kind']]}"
     if entry["file"] != wanted:
         return out + [f"file: has to be {wanted}"]
@@ -63,6 +82,12 @@ def flaws(entry, write):
         entry["sha256"] = checksum
     elif entry["sha256"] != checksum:
         out.append(f"sha256: has to be {checksum}")
+    if entry["kind"] in LISTS:
+        try:
+            if shared(entry["kind"], data.decode()) != entry["count"]:
+                out.append("count: is not how long the list in the file is")
+        except (KeyError, TypeError, ValueError):
+            out.append("file: has a wrong form, see README")
     if entry["kind"] == "plugin":
         try:
             own = manifest(data.decode())

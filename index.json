@@ -2,6 +2,23 @@
   "format": 1,
   "entries": [
     {
+      "id": "intraday-template",
+      "kind": "template",
+      "title": "Intraday",
+      "author": "Henry-lge",
+      "about": {
+        "de": "Vortag und Vorwoche, Sessions, VWAP, Durchschnitte, Order Blocks und Fair Value Gaps.",
+        "en": "Previous day and week, sessions, VWAP, averages, order blocks and fair value gaps."
+      },
+      "license": "CC0-1.0",
+      "version": "1.0",
+      "date": "2026-12-30",
+      "file": "plugins/intraday-template/1.0.json",
+      "sha256": "618f634433e6b1a8ce88e488521a8fb416397ebdcda9f641cc886a97be70b370",
+      "rights": [],
+      "count": 6
+    },
+    {
       "id": "rolling-vwap",
       "kind": "plugin",
       "title": "Rolling VWAP",
@@ -18,6 +35,23 @@
       "rights": [
         "candles"
       ]
+    },
+    {
+      "id": "scalping-view",
+      "kind": "view",
+      "title": "Scalping",
+      "author": "Henry-lge",
+      "about": {
+        "de": "Vier Karten für schnelle Trades: Setup, Puls des Marktes, auffällige Stellen und Ausführung.",
+        "en": "Four cards for quick trades: setup, pulse of the market, notable spots and execution."
+      },
+      "license": "CC0-1.0",
+      "version": "1.0",
+      "date": "2026-12-30",
+      "file": "plugins/scalping-view/1.0.json",
+      "sha256": "d0d2957225c9e0cde623702a3ea9e7d6fd6f2a2762587abfcbfcb2530bca3772",
+      "rights": [],
+      "count": 4
     }
   ]
 }

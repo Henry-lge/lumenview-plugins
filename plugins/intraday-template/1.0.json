@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "kind": "template",
+  "indicators": [
+    { "id": "levels" },
+    { "id": "sessions" },
+    { "id": "vwap" },
+    { "id": "ema" },
+    { "id": "orderBlocks" },
+    { "id": "gaps" }
+  ]
+}
