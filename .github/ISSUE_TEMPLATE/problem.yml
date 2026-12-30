@@ -1,0 +1,22 @@
+name: Problem with an entry
+description: Something is broken or dangerous
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is public: **no passwords, account numbers or access keys**, also not in pictures.
+        A way around the sandbox or the checks belongs here without details, see SECURITY.md.
+  - type: input
+    id: entry
+    attributes:
+      label: Entry and version
+      placeholder: rolling-vwap 1.0
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+    validations:
+      required: true
