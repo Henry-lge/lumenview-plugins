@@ -1,0 +1,11 @@
+# Getting help
+
+- **A plugin, indicator or strategy does not work:** look through the [issues](../../issues) and open a new one if yours is
+  missing. Name the entry and its version.
+- **You want to submit something:** see [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Something here is dangerous:** see [SECURITY.md](SECURITY.md).
+
+Issues are public. Leave out passwords, account numbers, access keys and pictures of a real account.
+
+**Not here:** questions about your account, orders, money or prices belong to your broker. Nobody here gives investment
+advice.
