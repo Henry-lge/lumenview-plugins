@@ -1,10 +1,15 @@
 # LumenView Plugins
 
-Indicators, strategies and Python plugins for LumenView, a trading interface for MetaTrader 5. Everything here is free and
+Indicators, strategies and Python plugins for [LumenView](https://github.com/Henry-lge/LumenView), a trading interface for MetaTrader 5. Everything here is free and
 open source.
 
 > **This is code by others. Nobody checked it for you.** An entry here only means that it has the right form. Install only
 > what you know, and read the source before. Nothing here is investment advice.
+
+## Installing something
+
+Open the library of indicators in LumenView and choose "Marketplace". Pick an entry, read its source and install it.
+LumenView then says where you find it. You need nothing from this page, and an update shows up there too.
 
 ## What an entry is
 
@@ -28,6 +33,7 @@ decide when you install it. There are no orders, no credentials, no other files 
 
 ## Taking part
 
+- Write something: [docs/writing.md](docs/writing.md)
 - Submit something: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Something is broken, or you have a question: [SUPPORT.md](SUPPORT.md)
 - Something is dangerous: [SECURITY.md](SECURITY.md)

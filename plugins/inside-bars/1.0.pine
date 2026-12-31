@@ -1,0 +1,8 @@
+//@version=6
+// Marks candles that stay within the high and low of the one before.
+indicator("Inside bars", overlay = true)
+strict = input.bool(false, "Only if both ends are clearly inside")
+inside = strict ? high < high[1] and low > low[1] : high <= high[1] and low >= low[1]
+barcolor(inside ? color.orange : na)
+plotshape(inside, "Inside bar", shape.circle, location.abovebar, color.orange, size = size.tiny)
+alertcondition(inside, "Inside bar", "Inside bar: {{ticker}} at {{close}}")

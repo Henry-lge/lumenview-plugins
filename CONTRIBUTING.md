@@ -4,7 +4,7 @@ Indicators, strategies, Python plugins, views and templates are welcome. The [co
 
 ## Submit something
 
-1. Add the file: `plugins/<id>/<version>.py`, `.pine` or `.json`. An example is [Rolling VWAP](plugins/rolling-vwap/1.0.py).
+1. Add the file: `plugins/<id>/<version>.py`, `.pine` or `.json`. How it has to look is in [docs/writing.md](docs/writing.md).
 2. Add its entry to `index.json`, sorted by `id`.
 3. Run `python3 check.py --write`. It fills in the checksum and tells what is still missing.
 4. Open a pull request.

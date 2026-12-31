@@ -2,6 +2,7 @@
 
 - **A plugin, indicator or strategy does not work:** look through the [issues](../../issues) and open a new one if yours is
   missing. Name the entry and its version.
+- **LumenView itself does not work:** see [its own page for help](https://github.com/Henry-lge/LumenView/blob/main/SUPPORT.md).
 - **You want to submit something:** see [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Something here is dangerous:** see [SECURITY.md](SECURITY.md).
 
