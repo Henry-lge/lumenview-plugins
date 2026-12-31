@@ -2,6 +2,38 @@
   "format": 1,
   "entries": [
     {
+      "id": "channel-breakout",
+      "kind": "strategy",
+      "title": "Channel breakout",
+      "author": "Henry-lge",
+      "about": {
+        "de": "Ein Beispiel für den Test an alten Kerzen: dreht die Position, wenn der Schluss die Spanne der letzten Kerzen verlässt.",
+        "en": "An example for testing on past candles: turns the position when the close leaves the range of the last candles."
+      },
+      "license": "MIT",
+      "version": "1.0",
+      "date": "2026-12-31",
+      "file": "plugins/channel-breakout/1.0.pine",
+      "sha256": "9dec15b89c187ab35c3c3f635fc28a32b00c01bd62b41c211ea198754b78411b",
+      "rights": []
+    },
+    {
+      "id": "inside-bars",
+      "kind": "indicator",
+      "title": "Inside bars",
+      "author": "Henry-lge",
+      "about": {
+        "de": "Markiert Kerzen, die ganz in der Spanne der Kerze davor bleiben. Mit Alarm.",
+        "en": "Marks candles that stay within the range of the one before. With an alert."
+      },
+      "license": "MIT",
+      "version": "1.0",
+      "date": "2026-12-31",
+      "file": "plugins/inside-bars/1.0.pine",
+      "sha256": "54423b8fd8c604d2b82ce1a501166ef91893eef9913426444bd712cd053637c0",
+      "rights": []
+    },
+    {
       "id": "intraday-template",
       "kind": "template",
       "title": "Intraday",
